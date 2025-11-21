@@ -3,23 +3,33 @@ package Elements;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.UUID;
 
+import Utils.GeneralManager;
 import Utils.Pulleable;
 
+//Noramas para que funcione: 
+//Las clases que la hereden deben de compeltar las 12 habiliades o habrá problemas
+
 public abstract class Variants implements Pulleable {
+
+	private int maxSkills = GeneralManager.MAX_SKILLS;
+
 	protected String versionName; // Ej: "Demonio", "Ascendido"
 	protected List<Skill> skillTree = new ArrayList<Skill>(); // Las habilidades desbloqueadas en esta variante
 	protected List<SkillSelector> skillSelector = new ArrayList<SkillSelector>(); // tiene 12 huecos fijos.
 	protected int slotInicio;
+	protected List<Skill>[] todas = new List[maxSkills];
+	protected UUID id;
 
 	public Variants(String name, int punteroSlot) {
 		this.versionName = name;
 		this.slotInicio = punteroSlot; // desbloqueará habilidades según el slot que toque rellenar
-
+		this.id = UUID.randomUUID();
 	}
 
 	public void fillSkillSelector(int punteroSlot) {
-		for (int i = punteroSlot; i < 12; i++) {
+		for (int i = punteroSlot; i < maxSkills; i++) {
 			try {
 				SkillSelector s = new SkillSelector(overrideThisFill(i)); // esto va a crear en el selector varias
 																			// opciones
@@ -35,7 +45,6 @@ public abstract class Variants implements Pulleable {
 	}
 
 	public List<Skill> overrideThisFill(int i) {
-		System.out.println("HEcho");
 		return skillTree;
 
 	} // que cada subclase meta la skill i correspondient

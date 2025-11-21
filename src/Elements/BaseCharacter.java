@@ -1,28 +1,65 @@
 package Elements;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Stack;
+import java.util.UUID;
 
 import Utils.Pulleable;
 
 public abstract class BaseCharacter implements Pulleable { // a esta clase la creas con una versión Base haciendo
-															// herencia y le puedes
-	// añadir variantes. Mirar Variants para entender
+															// herencia y le puedes añadir variantes. Mirar Variants
+															// para entender
 
-	private String name;
-	private int level;
+	protected String name; // Siempre se llaman Nombre+Base
+	protected int level;
+	protected UUID id;
+	// El BaseCharacter porta las estadísticas, así la clase que lo ehrede puede
+	// poner las suyas propias y sirve de marco par aque todos tengan los mismos
+	// apartados. Además, Abre la posibilidad de que las versiones base puedena
+	// tener distintas características. YAgoBase o YagoBase+, así hay más incentivo
+	// de conseguri Bases y volver a empezar. Pon que inicias con tu Yago Base e
+	// inviertens variantes en él, pero luego te toca un YagoBase++ con mejores
+	// stats, vas a tener que iniciar una nueva build en esa base, pero va a merecer
+	// la pena, y e ahí el incentivo
+	protected Map<String, Integer> stats = new HashMap<>();
 
 	// Estaría bien cambiar esto por una pila
-	private Stack<Variants> appliedVersions = new Stack<Variants>();
+	protected Stack<Variants> appliedVersions = new Stack<Variants>();
 
 	public BaseCharacter(String n) {
 		this.name = n;
 		this.level = 0;
+		this.id = UUID.randomUUID();
+		stats.put("vida", 0);
+		stats.put("ataque", 0);
+		stats.put("defensa", 0);
+		stats.put("velocidad", 0);
+		stats.put("precision", 0);
+		stats.put("evasión", 0);
+		stats.put("critico", 0);
+		stats.put("critico_dano", 0);
+		stats.put("vida_maxima", 0);
+		stats.put("ataque_maximo", 0);
+		stats.put("defensa_maxima", 0);
+		stats.put("velocidad_maxima", 0);
+		stats.put("precision_maxima", 0);
+		stats.put("evasión_maxima", 0);
+		stats.put("critico_maxima", 0);
+		stats.put("critico_dano_maxima", 0);
 	}
 
 	@Override
 	public String toString() {
-		return "BaseCharacter [name=" + name + "]";
+		StringBuilder s = new StringBuilder();
+		s.append("BaseCharacter [name=" + name + "]------------------------------");
+		for (int i = 0; i < appliedVersions.size(); i++) {
+			int levels = appliedVersions.get(i).getSkillTree().size();
+			s.append("[" + levels + " niveles en la variante " + appliedVersions.get(i).getVersionName() + "]:\n");
+		}
+		s.append("------------------------------------");
+		return s.toString();
 	}
 
 	public void addVariants(Variants v) {
@@ -32,15 +69,15 @@ public abstract class BaseCharacter implements Pulleable { // a esta clase la cr
 	public void unlockSkill(Skill seleccionada) { // piden las opciones de este nivel accediendo a la variante
 		int slotInicio = appliedVersions.size() - 1;
 		appliedVersions.peek().unlockSkill(slotInicio);
-		levelUp();
+		levelUp(); // Es decir, que se desbloquea skill AL FINAL del nivel.
+		// Esto quiere decir que a la hora de escoger skill, se pide la elección del
+		// nivel actual, no el slot de la variante
 	}
 
+	// Desde fuera hay que pedir el getOptions para poder pillarla
 	public String showNextLevelUp() {
-		return appliedVersions.peek().getSkillSelector().get(this.level).showOptions(); // aqui tiene que ir el
-																						// nivel, no el slot
-																						// de
-																						// la variante
-		// Desde fuera hay que pedir el getOptions para poder pillarla
+		return appliedVersions.peek().getSkillSelector().get(this.level).showOptions(); // falla porque no hay eleccion
+																						// aún
 	}
 
 	public String showSkills() {
@@ -54,6 +91,16 @@ public abstract class BaseCharacter implements Pulleable { // a esta clase la cr
 			}
 		}
 		return s.toString();
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (obj == null)
+			return false;
+		if (!(obj instanceof BaseCharacter))
+			return false;
+		BaseCharacter other = (BaseCharacter) obj;
+		return this.id.equals(other.id);
 	}
 
 	public String showVariants() {
@@ -86,6 +133,14 @@ public abstract class BaseCharacter implements Pulleable { // a esta clase la cr
 
 	public void setLevel(int level) {
 		this.level = level;
+	}
+
+	public Map<String, Integer> getStats() {
+		return stats;
+	}
+
+	public void setStats(Map<String, Integer> stats) {
+		this.stats = stats;
 	}
 
 	// según está ahora sólo cambian habilidades posibles. Las stats ni existen.
