@@ -5,8 +5,11 @@ import java.util.List;
 
 import Elements.Skill;
 import Elements.Variants;
+import Utils.Pulleable;
+import Utils.Rarity;
 
-public class YagoDemonio extends Variants { // Como no tiene nada se debería rellenar con huecos perdidos
+public class YagoDemonio extends Variants implements Pulleable { // Como no tiene nada se debería rellenar con huecos
+																	// perdidos
 
 	public YagoDemonio(int punteroSlot) {
 		super("Yago Demonio", punteroSlot);
@@ -22,8 +25,8 @@ public class YagoDemonio extends Variants { // Como no tiene nada se debería re
 	}
 
 	@Override
-	public List<Skill> overrideThisFill(int i) {
-		return this.todas[i]; // Aqui pongo la lista de habilidades
+	public void setRarity() {
+		this.rarity = Rarity.LEGENDARY;
 	}
 
 }

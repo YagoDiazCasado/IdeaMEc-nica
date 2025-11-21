@@ -5,16 +5,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.Stack;
 import java.util.UUID;
+import Utils.Rarity;
 
-import Utils.Pulleable;
-
-public abstract class BaseCharacter implements Pulleable { // a esta clase la creas con una versión Base haciendo
-															// herencia y le puedes añadir variantes. Mirar Variants
-															// para entender
+public abstract class BaseCharacter { // a esta clase la creas con una versión Base haciendo
+										// herencia y le puedes añadir variantes. Mirar Variants
+										// para entender
 
 	protected String name; // Siempre se llaman Nombre+Base
 	protected int level;
 	protected UUID id;
+	protected Rarity rarity;
 	// El BaseCharacter porta las estadísticas, así la clase que lo ehrede puede
 	// poner las suyas propias y sirve de marco par aque todos tengan los mismos
 	// apartados. Además, Abre la posibilidad de que las versiones base puedena
@@ -48,6 +48,16 @@ public abstract class BaseCharacter implements Pulleable { // a esta clase la cr
 		stats.put("evasión_maxima", 0);
 		stats.put("critico_maxima", 0);
 		stats.put("critico_dano_maxima", 0);
+	}
+
+	public String showStats() {
+		StringBuilder s = new StringBuilder();
+		for (int i = 0; i < stats.keySet().size(); i++) {
+			s.append(stats.keySet().toArray()[i] + " : " + stats.get(stats.keySet().toArray()[i]) + "\n"); // porque las
+																											// key son
+																											// String
+		}
+		return s.toString();
 	}
 
 	@Override
@@ -141,6 +151,14 @@ public abstract class BaseCharacter implements Pulleable { // a esta clase la cr
 
 	public void setStats(Map<String, Integer> stats) {
 		this.stats = stats;
+	}
+
+	public Rarity getRarity() {
+		return rarity;
+	}
+
+	public void setRarity(Rarity rarity) {
+		this.rarity = rarity;
 	}
 
 	// según está ahora sólo cambian habilidades posibles. Las stats ni existen.

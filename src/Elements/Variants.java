@@ -6,12 +6,12 @@ import java.util.List;
 import java.util.UUID;
 
 import Utils.GeneralManager;
-import Utils.Pulleable;
+import Utils.Rarity;
 
 //Noramas para que funcione: 
 //Las clases que la hereden deben de compeltar las 12 habiliades o habrá problemas
 
-public abstract class Variants implements Pulleable {
+public abstract class Variants {
 
 	private int maxSkills = GeneralManager.MAX_SKILLS;
 
@@ -21,6 +21,7 @@ public abstract class Variants implements Pulleable {
 	protected int slotInicio;
 	protected List<Skill>[] todas = new List[maxSkills];
 	protected UUID id;
+	protected Rarity rarity;
 
 	public Variants(String name, int punteroSlot) {
 		this.versionName = name;
@@ -31,11 +32,11 @@ public abstract class Variants implements Pulleable {
 	public void fillSkillSelector(int punteroSlot) {
 		for (int i = punteroSlot; i < maxSkills; i++) {
 			try {
-				SkillSelector s = new SkillSelector(overrideThisFill(i)); // esto va a crear en el selector varias
-																			// opciones
-																			// de skill por cada slot, por eso se le
-																			// pasa de
-																			// parámetro una lista
+				SkillSelector s = new SkillSelector(todas[i]); // esto va a crear en el selector varias
+																// opciones
+																// de skill por cada slot, por eso se le
+																// pasa de
+																// parámetro una lista
 				skillSelector.add(s);
 			} catch (Exception e) {
 				skillSelector.add(new SkillSelector(Arrays.asList(new Skill("hueco perdido"))));
@@ -43,11 +44,6 @@ public abstract class Variants implements Pulleable {
 
 		}
 	}
-
-	public List<Skill> overrideThisFill(int i) {
-		return skillTree;
-
-	} // que cada subclase meta la skill i correspondient
 
 	public Skill getSkillForSlot(int index) {
 		if (index < skillTree.size()) {
@@ -101,6 +97,14 @@ public abstract class Variants implements Pulleable {
 	public void overrideThisFill() {
 		// TODO Auto-generated method stub
 
+	}
+
+	public Rarity getRarity() {
+		return rarity;
+	}
+
+	public void setRarity(Rarity rarity) {
+		this.rarity = rarity;
 	}
 
 }

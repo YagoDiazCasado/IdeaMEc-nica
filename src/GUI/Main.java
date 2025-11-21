@@ -21,13 +21,13 @@ public class Main {
 
 		BaseCharacter yago = new YagoBase();
 		yago.addVariants(new YagoTonto(yago.getLevel()));
-		subinivel(yago);
+		subirnivel(yago);
 		yago.addVariants(new YagoDemonio(yago.getLevel()));
-		subinivel(yago);
-		subinivel(yago);
+		subirnivel(yago);
+		subirnivel(yago);
 	}
 
-	public static void subinivel(BaseCharacter b) {
+	public static void subirnivel(BaseCharacter b) {
 		System.out.println(b.showNextLevelUp());
 		List<Variants> versions = b.getAppliedVersions();
 		List<Skill> levelIOptions = versions.getLast().getSkillSelector().get(b.getLevel())

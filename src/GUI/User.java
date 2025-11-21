@@ -1,33 +1,55 @@
 package GUI;
 
 import java.util.ArrayList;
+import java.util.List;
+
 import Elements.TeamMember;
 import Elements.Variants;
-
-import java.util.List;
+import Variantes.PabloBase;
+import Variantes.YagoBase;
+import Variantes.Yago;
+import Variantes.Pablo;
 
 public class User {
 
-	private ArrayList<TeamMember> colection = new ArrayList<>(); // almaceno TeamMembers, los cuales poseen versiones
-																	// como
-																	// ampliaciones.
-	private ArrayList<TeamMember> team = new ArrayList<>();
-	private int ageStones;
-	private List<Variants> variantsStorage = new ArrayList<>();
+	private List<TeamMember> colection = new ArrayList<TeamMember>(); // almaceno a todos los personajes
+	private List<TeamMember> team = new ArrayList<TeamMember>(); // almaceno al equipo actual
+	private List<Variants> variantsStorage = new ArrayList<Variants>();
+	private int ageStones; // Lo que se usa para subir de nivel
+	private String name;
 
-	public ArrayList<TeamMember> getColection() {
+	public User(String name) {
+		this.name = name;
+		this.ageStones = 0;
+		TeamMember yago = new Yago(new YagoBase());
+		team.add(yago);
+		colection.add(yago);
+		TeamMember pablo = new Pablo(new PabloBase());
+		team.add(pablo);
+		colection.add(pablo);
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public List<TeamMember> getColection() {
 		return colection;
 	}
 
-	public void setColection(ArrayList<TeamMember> colection) {
+	public void setColection(List<TeamMember> colection) {
 		this.colection = colection;
 	}
 
-	public ArrayList<TeamMember> getTeam() {
+	public List<TeamMember> getTeam() {
 		return team;
 	}
 
-	public void setTeam(ArrayList<TeamMember> team) {
+	public void setTeam(List<TeamMember> team) {
 		this.team = team;
 	}
 

@@ -5,8 +5,10 @@ import java.util.List;
 
 import Elements.Skill;
 import Elements.Variants;
+import Utils.Pulleable;
+import Utils.Rarity;
 
-public class YagoTonto extends Variants {
+public class YagoTonto extends Variants implements Pulleable {
 
 	public YagoTonto(int punteroSlot) {
 		super("Yago Tonto", punteroSlot);
@@ -23,9 +25,8 @@ public class YagoTonto extends Variants {
 	}
 
 	@Override
-	public List<Skill> overrideThisFill(int i) {
-		System.out.println("Añadiendo Skill al nivel: de " + this.versionName);
-		return this.todas[i]; // Aqui pongo la lista de habilidades de este nivel
+	public void setRarity() {
+		this.rarity = Rarity.COMMON;
 	}
 
 }

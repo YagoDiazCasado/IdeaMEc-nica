@@ -1,27 +1,37 @@
 package Variantes;
 
-import Elements.BaseCharacter;
+import java.util.Random;
 
-public class YagoBase extends BaseCharacter {
+import Elements.BaseCharacter;
+import Utils.Pulleable;
+import Utils.Rarity;
+
+public class YagoBase extends BaseCharacter implements Pulleable {
 
 	public YagoBase() {
 		super("YagoBase");
-		stats.put("vida", 10);
-		stats.put("ataque", 3);
-		stats.put("defensa", 10);
-		stats.put("velocidad", 5);
-		stats.put("precision", 10);
-		stats.put("evasión", 11);
-		stats.put("critico", 10);
-		stats.put("critico_dano", 22);
-		stats.put("vida_maxima", 4);
-		stats.put("ataque_maximo", 10);
-		stats.put("defensa_maxima", 10);
-		stats.put("velocidad_maxima", 8);
-		stats.put("precision_maxima", 10);
-		stats.put("evasión_maxima", 11);
-		stats.put("critico_maxima", 10);
-		stats.put("critico_dano_maxima", 22);
+		Random r = new Random();
+		stats.put("vida", r.nextInt(30) + 1);
+		stats.put("ataque", r.nextInt(30) + 1);
+		stats.put("defensa", r.nextInt(30) + 1);
+		stats.put("velocidad", r.nextInt(30) + 1);
+		stats.put("precision", r.nextInt(30) + 1);
+		stats.put("evasión", r.nextInt(30) + 1);
+		stats.put("critico", r.nextInt(30) + 1);
+		stats.put("critico_dano", r.nextInt(30) + 1);
+		stats.put("vida_maxima", r.nextInt(30) + 1);
+		stats.put("ataque_maximo", r.nextInt(30) + 1);
+		stats.put("defensa_maxima", r.nextInt(30) + 1);
+		stats.put("velocidad_maxima", r.nextInt(30) + 1);
+		stats.put("precision_maxima", r.nextInt(30) + 1);
+		stats.put("evasión_maxima", r.nextInt(30) + 1);
+		stats.put("critico_maxima", r.nextInt(30) + 1);
+		stats.put("critico_dano_maxima", r.nextInt(30) + 1);
+	}
+
+	@Override
+	public void setRarity() {
+		this.rarity = Rarity.LEGENDARY;
 	}
 
 }

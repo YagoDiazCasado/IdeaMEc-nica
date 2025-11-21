@@ -21,6 +21,10 @@ public abstract class TeamMember { // también se debe heredar para usarse, todo
 		this.copies.add(b);
 	}
 
+	public String showStats() {
+		return this.currentBuildInUse.showStats();
+	}
+
 	public void unlockSkill(Skill seleccionada) {
 		this.currentBuildInUse.unlockSkill(seleccionada);
 	}
