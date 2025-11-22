@@ -1,14 +1,7 @@
-package GUI;
+package Elements;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import Elements.TeamMember;
-import Elements.Variants;
-import Variantes.PabloBase;
-import Variantes.YagoBase;
-import Variantes.Yago;
-import Variantes.Pablo;
 
 public class User {
 
@@ -21,12 +14,11 @@ public class User {
 	public User(String name) {
 		this.name = name;
 		this.ageStones = 0;
-		TeamMember yago = new Yago(new YagoBase());
-		team.add(yago);
-		colection.add(yago);
-		TeamMember pablo = new Pablo(new PabloBase());
-		team.add(pablo);
-		colection.add(pablo);
+		// Esto va a cargar todos los personajes Base con versiones Base de serie
+		// Si no funciona los metemos a mano
+		loadTeamMembers();
+		// Luego sabemos que se puede cargar cualquier build nueva añadiendo una nueva
+		// versión base al team member y poníendola o no de current build
 	}
 
 	public String getName() {
@@ -67,6 +59,15 @@ public class User {
 
 	public void setVariantsStorage(List<Variants> variantsStorage) {
 		this.variantsStorage = variantsStorage;
+	}
+
+	private void loadTeamMembers() {
+		java.util.List<TeamMember> members = Utils.ReflectionUtils.getInstancesFromPackage("TeamMembers",
+				TeamMember.class);
+		for (TeamMember member : members) {
+			colection.add(member);
+			team.add(member);
+		}
 	}
 
 }

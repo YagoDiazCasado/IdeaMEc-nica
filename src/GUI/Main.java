@@ -7,6 +7,7 @@ import java.util.Scanner;
 import Elements.BaseCharacter;
 import Elements.Skill;
 import Elements.TeamMember;
+import Elements.User;
 import Elements.Variants;
 import Variantes.YagoBase;
 import Variantes.YagoDemonio;

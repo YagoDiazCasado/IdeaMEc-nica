@@ -1,6 +1,7 @@
 package Utils;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
@@ -17,7 +18,8 @@ public class Gacha {
     private static List<Pulleable> stadisticPool = new ArrayList<>();
 
     static {
-        loadPulleables(); // Si no funciona, pongo a mano los que quiera y fuera
+        pool = ReflectionUtils.getInstancesFromPackage("Variantes", Pulleable.class);
+
         // Se meten más o menos según la rareza
         for (int i = 0; i < pool.size(); i++) {
             if (pool.get(i).getRarity() == null) {
@@ -50,55 +52,17 @@ public class Gacha {
         }
     }
 
-    private static void loadPulleables() {
+    public static Pulleable basicPull() {
+        Pulleable template = stadisticPool.get(random.nextInt(stadisticPool.size()));
         try {
-            String packageName = "Variantes";
-            ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
-            String path = packageName.replace('.', '/');
-            java.net.URL resource = classLoader.getResource(path);
-            if (resource == null) {
-                System.err.println("No se encontró el paquete: " + packageName);
-                return;
-            }
-            java.io.File directory = null;
-            try {
-                directory = new java.io.File(resource.toURI());
-            } catch (java.net.URISyntaxException e) {
-                directory = new java.io.File(resource.getPath());
-            }
-
-            if (directory.exists()) {
-                String[] files = directory.list();
-                if (files != null) {
-                    for (String file : files) {
-                        if (file.endsWith(".class")) {
-                            String className = packageName + "." + file.substring(0, file.length() - 6);
-                            try {
-                                Class<?> clazz = Class.forName(className);
-                                // Se supone que siempre van a ser clases, pero por si acaso:
-                                if (Pulleable.class.isAssignableFrom(clazz) && !clazz.isInterface()
-                                        && !java.lang.reflect.Modifier.isAbstract(clazz.getModifiers())) {
-                                    pool.add((Pulleable) clazz.getDeclaredConstructor().newInstance());
-                                }
-                            } catch (ClassNotFoundException e) {
-                                System.err.println("Clase no encontrada: " + className);
-                            } catch (NoSuchMethodException e) {
-                                System.err.println("La clase " + className
-                                        + " necesita un constructor vacío para ser cargada dinámicamente.");
-                            } catch (Exception e) {
-                                e.printStackTrace();
-                            }
-                        }
-                    }
-                }
-            }
+            // Devolvemos una NUEVA instancia para evitar que todos los jugadores compartan
+            // el mismo objeto
+            return template.getClass().getDeclaredConstructor().newInstance(); // una vez se apredne una palabra se
+                                                                               // smpamea xd
         } catch (Exception e) {
             e.printStackTrace();
+            return null;
         }
-    }
-
-    public static Pulleable basicPull() {
-        return stadisticPool.get(random.nextInt(stadisticPool.size()));
     }
 
     public static List<Pulleable> multiPull(int pulls) {
