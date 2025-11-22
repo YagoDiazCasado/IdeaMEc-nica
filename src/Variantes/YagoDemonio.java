@@ -10,6 +10,10 @@ import Utils.Rarity;
 public class YagoDemonio extends Variants implements Pulleable { // Como no tiene nada se debería rellenar con huecos
 																	// perdidos
 
+	public YagoDemonio() {
+		this(0);
+	}
+
 	public YagoDemonio(int punteroSlot) {
 		super("Yago Demonio", punteroSlot);
 		this.todas[0] = Arrays.asList(new Skill("Opcion 1"), new Skill("Opcion 2"));

@@ -1,7 +1,6 @@
 package Variantes;
 
 import java.util.Arrays;
-import java.util.List;
 
 import Elements.Skill;
 import Elements.Variants;
@@ -9,6 +8,10 @@ import Utils.Pulleable;
 import Utils.Rarity;
 
 public class YagoTonto extends Variants implements Pulleable {
+
+	public YagoTonto() {
+		this(0);
+	}
 
 	public YagoTonto(int punteroSlot) {
 		super("Yago Tonto", punteroSlot);

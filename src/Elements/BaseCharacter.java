@@ -162,6 +162,12 @@ public abstract class BaseCharacter { // a esta clase la creas con una versión 
 		this.rarity = rarity;
 	}
 
-	// según está ahora sólo cambian habilidades posibles. Las stats ni existen.
+	@Override
+	public int hashCode() {
+		final int prime = 31;
+		int result = 1;
+		result = prime * result + ((id == null) ? 0 : id.hashCode());
+		return result;
+	}
 
 }
