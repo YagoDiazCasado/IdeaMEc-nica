@@ -1,7 +1,6 @@
 package Variantes;
 
 import java.util.Arrays;
-import java.util.List;
 
 import Elements.Skill;
 import Elements.Variants;

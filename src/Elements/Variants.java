@@ -25,7 +25,7 @@ public abstract class Variants {
 
 	public Variants(String name, int punteroSlot) {
 		this.versionName = name;
-		this.slotInicio = punteroSlot; // desbloqueará habilidades según el slot que toque rellenar
+		this.slotInicio += punteroSlot; // desbloqueará habilidades según el slot que toque rellenar
 		this.id = UUID.randomUUID();
 	}
 
