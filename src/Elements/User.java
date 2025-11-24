@@ -13,7 +13,7 @@ public class User {
 
 	public User(String name) {
 		this.name = name;
-		this.ageStones = 0;
+		this.ageStones = 1000;
 		// Esto va a cargar todos los personajes Base con versiones Base de serie
 		// Si no funciona los metemos a mano
 		loadTeamMembers();
@@ -23,6 +23,35 @@ public class User {
 
 	public String getName() {
 		return name;
+	}
+
+	// El USer debe de ser el que gestiones poner variants en cada BaseCharacter,
+	// porque sino no podemos quitar la variante de la lista de variants
+
+	public java.util.Map<String, Integer> getStackedUnusedVariants() {
+		java.util.Map<String, Integer> stackedVariants = new java.util.HashMap<>();
+		for (Variants variant : variantsStorage) {
+			stackedVariants.put(variant.getVersionName(),
+					stackedVariants.getOrDefault(variant.getVersionName(), 0) + 1);
+		}
+		return stackedVariants;
+	}
+
+	public boolean applyVariantToTeamMember(TeamMember member, Variants variantToApply) {
+		if (variantsStorage.remove(variantToApply)) {
+			member.addVariants(variantToApply);
+			return true;
+		}
+		return false;
+	}
+
+	public boolean levelUpTeamMember(TeamMember member, int cost) {
+		if (this.ageStones >= cost) {
+			this.ageStones -= cost;
+			member.levelUp(); // Assuming TeamMember has a levelUp method
+			return true;
+		}
+		return false;
 	}
 
 	public void setName(String name) {

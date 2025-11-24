@@ -1,14 +1,19 @@
 package Elements;
 
+import java.util.UUID;
+
 //Esto hay que hacer que parezca más una Skill, poner más detalle como uso de stats, o incluso pensar en como hacer para que se usen con un run() o algo así, para que funcionen sólas
 
 public class Skill {
 	private String name;
-	private int id;
+	private UUID id;
 	private String description;
+	private boolean pasiveState = false;
 
-	public Skill(String name) {
+	public Skill(String name, String description) {
 		this.name = name;
+		this.id = UUID.randomUUID();
+		this.description = description;
 	}
 
 	public String getName() {
@@ -19,11 +24,11 @@ public class Skill {
 		return this.name;
 	}
 
-	public int getId() {
+	public UUID getId() {
 		return id;
 	}
 
-	public void setId(int id) {
+	public void setId(UUID id) {
 		this.id = id;
 	}
 
@@ -33,6 +38,14 @@ public class Skill {
 
 	public void setDescription(String description) {
 		this.description = description;
+	}
+
+	public boolean isPasiveState() {
+		return pasiveState;
+	}
+
+	public void setPasiveState(boolean pasiveState) {
+		this.pasiveState = pasiveState;
 	}
 
 	@Override

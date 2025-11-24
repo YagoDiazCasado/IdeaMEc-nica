@@ -21,6 +21,10 @@ public abstract class TeamMember { // también se debe heredar para usarse, todo
 		this.copies.add(b);
 	}
 
+	public String getName() {
+		return name;
+	}
+
 	public String showStats() {
 		return this.currentBuildInUse.showStats();
 	}
@@ -45,8 +49,8 @@ public abstract class TeamMember { // también se debe heredar para usarse, todo
 		this.currentBuildInUse.levelUp();
 	}
 
-	public void addVariants(Variants v) {
-		this.currentBuildInUse.addVariants(v);
+	public void addVariants(Variants v, User s) {
+		this.currentBuildInUse.addVariants(v, s);
 	}
 
 	public void showAllBuilds() { // para poder ver a que build cambiar

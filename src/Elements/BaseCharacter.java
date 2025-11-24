@@ -72,7 +72,8 @@ public abstract class BaseCharacter { // a esta clase la creas con una versión 
 		return s.toString();
 	}
 
-	public void addVariants(Variants v) { // NUNCA se le pone el nivel a las variantes por constructor.
+	public void addVariants(Variants v, User s) { // NUNCA se le pone el nivel a las variantes por constructor.
+		s.getVariantsStorage().remove(v);
 		appliedVersions.push(v);
 		v.setSlotInicio(this.level);
 	}
