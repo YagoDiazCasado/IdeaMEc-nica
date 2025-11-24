@@ -10,10 +10,9 @@ public class Skill {
 	private String description;
 	private boolean pasiveState = false;
 
-	public Skill(String name, String description) {
+	public Skill(String name) {
 		this.name = name;
 		this.id = UUID.randomUUID();
-		this.description = description;
 	}
 
 	public String getName() {

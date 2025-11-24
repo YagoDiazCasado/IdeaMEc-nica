@@ -25,7 +25,7 @@ public class User {
 		return name;
 	}
 
-	// El USer debe de ser el que gestiones poner variants en cada BaseCharacter,
+	// El User debe de ser el que gestiones poner variants en cada BaseCharacter,
 	// porque sino no podemos quitar la variante de la lista de variants
 
 	public java.util.Map<String, Integer> getStackedUnusedVariants() {
@@ -39,7 +39,7 @@ public class User {
 
 	public boolean applyVariantToTeamMember(TeamMember member, Variants variantToApply) {
 		if (variantsStorage.remove(variantToApply)) {
-			member.addVariants(variantToApply);
+			member.addVariants(variantToApply, this);
 			return true;
 		}
 		return false;

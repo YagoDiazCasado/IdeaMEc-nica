@@ -21,9 +21,9 @@ public class Main {
 	public static void main(String[] args) { // Modularizar par aagilizar las pruebas.
 
 		BaseCharacter yago = new YagoBase();
-		yago.addVariants(new YagoTonto(yago.getLevel()));
+		// yago.addVariants(new YagoTonto(yago.getLevel()));
 		subirnivel(yago);
-		yago.addVariants(new YagoDemonio(yago.getLevel()));
+		// yago.addVariants(new YagoDemonio(yago.getLevel()));
 		subirnivel(yago);
 		subirnivel(yago);
 	}

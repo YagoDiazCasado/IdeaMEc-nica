@@ -201,7 +201,6 @@ public class AdministrationMainWindow {
         JButton btnBack = new JButton("Volver");
         btnBack.addActionListener(e -> adminUser(frame, user));
         panel.add(btnBack);
-
         frame.add(panel);
         frame.revalidate();
         frame.repaint();

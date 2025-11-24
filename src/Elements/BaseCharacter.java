@@ -1,5 +1,6 @@
 package Elements;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -28,6 +29,10 @@ public abstract class BaseCharacter { // a esta clase la creas con una versión 
 	// Estaría bien cambiar esto por una pila
 	protected Stack<Variants> appliedVersions = new Stack<Variants>();
 
+	// Poner la lista ordenada de skills para poder recorrerla. Si está partida en
+	// cada variante es un caos.
+	protected List<Skill> skillList = new ArrayList<Skill>(); // hacer para rellenarla
+
 	public BaseCharacter(String n) {
 		this.name = n;
 		this.level = 0;
@@ -48,6 +53,21 @@ public abstract class BaseCharacter { // a esta clase la creas con una versión 
 		stats.put("evasión_maxima", 0);
 		stats.put("critico_maxima", 0);
 		stats.put("critico_dano_maxima", 0);
+	}
+
+	public void checkSkills() { // comprueba las skills y mira si son pasivas o no para alterar las stats. Esto
+								// se ejecuta cada vez que se ejecuta una acción
+		for (int i = 0; i < appliedVersions.size(); i++) {
+			Variants v = appliedVersions.get(i);
+			for (int j = 0; j < v.getSkillTree().size(); j++) {
+				v.getSkillForSlot(j).checkSkill(this);
+			}
+		}
+	}
+
+	public void useSkill(int slot) {
+		checkSkills();
+		appliedVersions.peek().getSkillForSlot(slot);
 	}
 
 	public String showStats() {
