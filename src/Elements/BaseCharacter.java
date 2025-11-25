@@ -25,12 +25,11 @@ public abstract class BaseCharacter { // a esta clase la creas con una versión 
 	// stats, vas a tener que iniciar una nueva build en esa base, pero va a merecer
 	// la pena, y e ahí el incentivo
 	protected Map<String, Integer> stats = new HashMap<>();
+	protected Map<String, Integer> statsModified = new HashMap<>();
 
 	// Estaría bien cambiar esto por una pila
 	protected Stack<Variants> appliedVersions = new Stack<Variants>();
 
-	// Poner la lista ordenada de skills para poder recorrerla. Si está partida en
-	// cada variante es un caos.
 	protected List<Skill> skillList = new ArrayList<Skill>(); // hacer para rellenarla
 
 	public BaseCharacter(String n) {
@@ -53,21 +52,19 @@ public abstract class BaseCharacter { // a esta clase la creas con una versión 
 		stats.put("evasión_maxima", 0);
 		stats.put("critico_maxima", 0);
 		stats.put("critico_dano_maxima", 0);
+		statsModified.putAll(stats);
 	}
 
 	public void checkSkills() { // comprueba las skills y mira si son pasivas o no para alterar las stats. Esto
 								// se ejecuta cada vez que se ejecuta una acción
-		for (int i = 0; i < appliedVersions.size(); i++) {
-			Variants v = appliedVersions.get(i);
-			for (int j = 0; j < v.getSkillTree().size(); j++) {
-				v.getSkillForSlot(j).checkSkill(this);
-			}
+		for (int i = 0; i < skillList.size(); i++) {
+			skillList.get(i).checkSkill(this);
 		}
 	}
 
 	public void useSkill(int slot) {
 		checkSkills();
-		appliedVersions.peek().getSkillForSlot(slot);
+		skillList.get(slot).executeSkill(this);
 	}
 
 	public String showStats() {
@@ -100,6 +97,7 @@ public abstract class BaseCharacter { // a esta clase la creas con una versión 
 
 	public void unlockSkill(Skill seleccionada) { // piden las opciones de este nivel accediendo a la variante
 		int slotInicio = appliedVersions.size() - 1;
+		skillList.add(seleccionada);
 		appliedVersions.peek().unlockSkill(slotInicio);
 		levelUp(); // Es decir, que se desbloquea skill AL FINAL del nivel.
 		// Esto quiere decir que a la hora de escoger skill, se pide la elección del
@@ -181,6 +179,14 @@ public abstract class BaseCharacter { // a esta clase la creas con una versión 
 
 	public void setRarity(Rarity rarity) {
 		this.rarity = rarity;
+	}
+
+	public Map<String, Integer> getStatsModified() {
+		return statsModified;
+	}
+
+	public void setStatsModified(Map<String, Integer> statsModified) {
+		this.statsModified = statsModified;
 	}
 
 	@Override

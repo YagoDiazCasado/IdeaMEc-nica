@@ -19,7 +19,7 @@ public class Gacha {
 
     static {
         pool = ReflectionUtils.getInstancesFromPackage("Variantes", Pulleable.class);
-
+        pool.addAll(ReflectionUtils.getInstancesFromPackage("BaseCharacters", Pulleable.class));
         // Se meten más o menos según la rareza
         for (int i = 0; i < pool.size(); i++) {
             if (pool.get(i).getRarity() == null) {
