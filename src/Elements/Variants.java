@@ -5,6 +5,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 
+import Skills.Skill;
+import Skills.SkillVOid;
 import Utils.GeneralManager;
 import Utils.Rarity;
 
@@ -33,13 +35,11 @@ public abstract class Variants {
 		for (int i = punteroSlot; i < maxSkills; i++) {
 			try {
 				SkillSelector s = new SkillSelector(todas[i]); // esto va a crear en el selector varias
-																// opciones
-																// de skill por cada slot, por eso se le
-																// pasa de
-																// parámetro una lista
+																// opciones de skill por cada slot, por eso se le
+																// pasa de parámetro una lista
 				skillSelector.add(s);
 			} catch (Exception e) {
-				skillSelector.add(new SkillSelector(Arrays.asList(new Skill("hueco perdido"))));
+				skillSelector.add(new SkillSelector(Arrays.asList(new SkillVOid())));
 			}
 
 		}

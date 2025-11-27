@@ -3,6 +3,8 @@ package Elements;
 import java.util.ArrayList;
 import java.util.List;
 
+import Skills.Skill;
+
 //Es lo que se usa en vez de directamente BaseCharacter, asique sirve de capa intermedia. Debe de servir de intermediario con sus metodos entre BaseCharacter y el usuario
 public abstract class TeamMember { // también se debe heredar para usarse, todo por la simplicidad de
 									// actualización.

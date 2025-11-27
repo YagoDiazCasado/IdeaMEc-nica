@@ -2,6 +2,8 @@ package Elements;
 
 import java.util.List;
 
+import Skills.Skill;
+
 public class SkillSelector {
 	public List<Skill> skillsAElegir;
 

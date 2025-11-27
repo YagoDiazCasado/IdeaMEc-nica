@@ -2,8 +2,8 @@ package Variantes;
 
 import java.util.Arrays;
 
-import Elements.Skill;
 import Elements.Variants;
+import Skills.Skill;
 import Utils.Pulleable;
 import Utils.Rarity;
 
