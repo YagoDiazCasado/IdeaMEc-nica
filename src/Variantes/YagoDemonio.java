@@ -4,6 +4,8 @@ import java.util.Arrays;
 
 import Elements.Variants;
 import Skills.Skill;
+import Skills.SkillVOid;
+import TeamMembers.Yago;
 import Utils.Pulleable;
 import Utils.Rarity;
 
@@ -15,13 +17,20 @@ public class YagoDemonio extends Variants implements Pulleable { // Como no tien
 	}
 
 	public YagoDemonio(int punteroSlot) {
-		super("Yago Demonio", punteroSlot);
-		this.todas[0] = Arrays.asList(new Skill("Opcion 1"), new Skill("Opcion 2"));
-		this.todas[1] = Arrays.asList(new Skill("Opcion 3"), new Skill("Opcion 4"));
-		this.todas[2] = Arrays.asList(new Skill("Opcion 5"), new Skill("Opcion 6"));
-		this.todas[3] = Arrays.asList(new Skill("Opcion 5"), new Skill("Opcion 33"));
-		this.todas[4] = Arrays.asList(new Skill("Opcion 5"), new Skill("Opcion 6"));
-		// asíi hasta 12
+		super("Yago Demonio", punteroSlot, Yago.class);
+		this.todas[0] = Arrays.asList(new SkillVOid(), new SkillVOid());
+		this.todas[1] = Arrays.asList(new SkillVOid(), new SkillVOid());
+		this.todas[2] = Arrays.asList(new SkillVOid(), new SkillVOid());
+		this.todas[3] = Arrays.asList(new SkillVOid(), new SkillVOid());
+		this.todas[4] = Arrays.asList(new SkillVOid(), new SkillVOid());
+		this.todas[5] = Arrays.asList(new SkillVOid(), new SkillVOid());
+		this.todas[6] = Arrays.asList(new SkillVOid(), new SkillVOid());
+		this.todas[7] = Arrays.asList(new SkillVOid(), new SkillVOid());
+		this.todas[8] = Arrays.asList(new SkillVOid(), new SkillVOid());
+		this.todas[9] = Arrays.asList(new SkillVOid(), new SkillVOid());
+		this.todas[10] = Arrays.asList(new SkillVOid(), new SkillVOid());
+		this.todas[11] = Arrays.asList(new SkillVOid(), new SkillVOid());
+		this.todas[12] = Arrays.asList(new SkillVOid(), new SkillVOid());
 		fillSkillSelector(punteroSlot); // esto va a rellenar las posibles skills a desbloquear a partir del
 		// slotdeInicio
 		System.out.println(skillSelector.getFirst().showOptions());

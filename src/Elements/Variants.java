@@ -24,8 +24,10 @@ public abstract class Variants {
 	protected List<Skill>[] todas = new List[maxSkills];
 	protected UUID id;
 	protected Rarity rarity;
+	protected Class<?> teamMember; // Con esto es más facil clasificar que variante es de cada personaje
 
-	public Variants(String name, int punteroSlot) {
+	public Variants(String name, int punteroSlot, Class<?> teamMember) {
+		this.teamMember = teamMember;
 		this.versionName = name;
 		this.slotInicio += punteroSlot; // desbloqueará habilidades según el slot que toque rellenar
 		this.id = UUID.randomUUID();
@@ -113,6 +115,14 @@ public abstract class Variants {
 		int result = 1;
 		result = prime * result + ((id == null) ? 0 : id.hashCode());
 		return result;
+	}
+
+	public Class<?> getTeamMember() {
+		return teamMember;
+	}
+
+	public void setTeamMember(Class<?> teamMember) {
+		this.teamMember = teamMember;
 	}
 
 	@Override
