@@ -1,4 +1,4 @@
-package Skills;
+package Cards;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -8,14 +8,16 @@ import Elements.BaseCharacter;
 
 //Esto hay que hacer que parezca más una Skill, poner más detalle como uso de stats, o incluso pensar en como hacer para que se usen con un run() o algo así, para que funcionen sólas
 
-public abstract class Skill {
+public abstract class Card {
     private String name;
     private UUID id;
-    private String description;
-    private boolean pasiveState = false;
+    protected String description;
+    protected boolean pasiveState = false;
     protected Map<String, Integer> statsEffect = new HashMap<>();
+    protected int stateTurns; // por si una skill se convierte en pasiva durante x turnos. Para que se marque
+                              // como tal durante ese tiempo
 
-    public Skill(String name, boolean pasiva) {
+    public Card(String name, boolean pasiva) {
         this.name = name;
         this.id = UUID.randomUUID();
         this.pasiveState = pasiva;
@@ -79,7 +81,7 @@ public abstract class Skill {
             return true;
         if (o == null || getClass() != o.getClass())
             return false;
-        Skill skill = (Skill) o;
+        Card skill = (Card) o;
         return id == skill.id;
     }
 
@@ -88,14 +90,27 @@ public abstract class Skill {
         return java.util.Objects.hash(id);
     }
 
-    public void checkSkill(BaseCharacter baseCharacter) {
+    public void checkCard(BaseCharacter baseCharacter) {
         if (this.pasiveState) { // suma stats
             statsEffect.keySet().forEach(
                     key -> baseCharacter.getStatsModified().put(key,
                             statsEffect.get(key) + baseCharacter.getStats().get(key)));
         }
+        if (this.stateTurns == 1) { // esto solo puede hacerlo una carta activa que se convierta
+                                    // temporalmente en
+            // pasiva, porque las pasivas nat son infinitas
+            this.pasiveState = false; // vuelve a ser una activa
+            this.stateTurns = 0;
+        } else if (this.stateTurns > 0) {
+            this.stateTurns--; // aqui aún le quedan turnos
+        }
+        // Si es 0, es o porque la activa into pasiva aun no se ha activado, o porque es
+        // una pasiva nat
+        // No todas las activas se conveirten en pasivas, sólo algunas
+        // Las que sí, deberán tener la modificación de stats especificada en la lista,
+        // porque se leera cuando sean activas y se checkeen las cartas en cada acción
     }
 
-    public abstract String executeSkill(BaseCharacter baseCharacter);
+    public abstract String executeCard(BaseCharacter baseCharacter);
 
 }

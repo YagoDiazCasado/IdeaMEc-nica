@@ -2,16 +2,16 @@ package Elements;
 
 import java.util.List;
 
-import Skills.Skill;
+import Cards.Card;
 
-public class SkillSelector {
-	public List<Skill> skillsAElegir;
+public class cardSelector {
+	public List<Card> skillsAElegir;
 
-	public SkillSelector(List<Skill> skillsAElegir) {
+	public cardSelector(List<Card> skillsAElegir) {
 		this.skillsAElegir = skillsAElegir;
 	}
 
-	public List<Skill> getOptions() {
+	public List<Card> getOptions() {
 		return this.skillsAElegir;
 	}
 

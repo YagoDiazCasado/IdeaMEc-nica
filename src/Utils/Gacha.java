@@ -21,9 +21,6 @@ public class Gacha {
         pool.addAll(ReflectionUtils.getInstancesFromPackage("BaseCharacters", Pulleable.class));
         // Se meten más o menos según la rareza
         for (int i = 0; i < pool.size(); i++) {
-            if (pool.get(i).getRarity() == null) {
-                pool.get(i).setRarity(); // Asegurarse de que la rareza esté establecida
-            }
             switch (pool.get(i).getRarity()) {
                 case COMMON:
                     for (int j = 0; j < GeneralManager.COMMON_CHANCE * 10; j++) {

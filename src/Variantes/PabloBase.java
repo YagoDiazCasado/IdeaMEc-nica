@@ -3,6 +3,7 @@ package Variantes;
 import Elements.BaseCharacter;
 import Utils.Pulleable;
 import Utils.Rarity;
+import Utils.SoulType;
 
 import java.util.Random;
 
@@ -33,4 +34,5 @@ public class PabloBase extends BaseCharacter implements Pulleable {
     public void setRarity() {
         this.rarity = Rarity.COMMON;
     }
+
 }

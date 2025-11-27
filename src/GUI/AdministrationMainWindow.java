@@ -7,11 +7,11 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.SwingUtilities;
 
+import Cards.Card;
 import Elements.TeamMember;
 import Elements.User;
 import Elements.BaseCharacter;
 import Elements.Variants;
-import Skills.Skill;
 import Utils.GeneralManager;
 import Utils.Gacha;
 import Utils.Pulleable;
@@ -278,9 +278,9 @@ public class AdministrationMainWindow {
             List<Variants> applied = tm.getCurrentBuildInUse().getAppliedVersions();
             Variants currentVariant = applied.get(applied.size() - 1);
             if (currentVariant.getSlotInicio() < currentVariant.getSkillSelector().size()) {
-                List<Skill> options = currentVariant.getSkillSelector().get(currentVariant.getSlotInicio())
+                List<Card> options = currentVariant.getSkillSelector().get(currentVariant.getSlotInicio())
                         .getOptions();
-                String[] optionNames = options.stream().map(Skill::getName).toArray(String[]::new);
+                String[] optionNames = options.stream().map(Card::getName).toArray(String[]::new);
 
                 int choice = JOptionPane.showOptionDialog(frame,
                         "Elige una habilidad para desbloquear:",

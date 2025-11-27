@@ -3,7 +3,7 @@ package Elements;
 import java.util.ArrayList;
 import java.util.List;
 
-import Skills.Skill;
+import Cards.Card;
 
 //Es lo que se usa en vez de directamente BaseCharacter, asique sirve de capa intermedia. Debe de servir de intermediario con sus metodos entre BaseCharacter y el usuario
 public abstract class TeamMember { // también se debe heredar para usarse, todo por la simplicidad de
@@ -31,7 +31,7 @@ public abstract class TeamMember { // también se debe heredar para usarse, todo
 		return this.currentBuildInUse.showStats();
 	}
 
-	public void unlockSkill(Skill seleccionada) {
+	public void unlockSkill(Card seleccionada) {
 		this.currentBuildInUse.unlockSkill(seleccionada);
 	}
 

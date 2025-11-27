@@ -4,11 +4,13 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 import java.util.Stack;
 import java.util.UUID;
 
-import Skills.Skill;
+import Cards.Card;
 import Utils.Rarity;
+import Utils.SoulType;
 
 public abstract class BaseCharacter { // a esta clase la creas con una versión Base haciendo
 										// herencia y le puedes añadir variantes. Mirar Variants
@@ -16,8 +18,11 @@ public abstract class BaseCharacter { // a esta clase la creas con una versión 
 
 	protected String name; // Siempre se llaman Nombre+Base
 	protected int level;
+	protected double exp;
+	protected double expNextLevel;
 	protected UUID id;
 	protected Rarity rarity;
+	protected SoulType soulType; // si las variantes coinciden, mejora sus stats. Esto está siemrpe randomizado
 	// El BaseCharacter porta las estadísticas, así la clase que lo ehrede puede
 	// poner las suyas propias y sirve de marco par aque todos tengan los mismos
 	// apartados. Además, Abre la posibilidad de que las versiones base puedena
@@ -32,11 +37,13 @@ public abstract class BaseCharacter { // a esta clase la creas con una versión 
 	// Estaría bien cambiar esto por una pila
 	protected Stack<Variants> appliedVersions = new Stack<Variants>();
 
-	protected List<Skill> skillList = new ArrayList<Skill>(); // hacer para rellenarla
+	protected List<Card> skillList = new ArrayList<Card>(); // hacer para rellenarla
 
 	public BaseCharacter(String n) {
 		this.name = n;
 		this.level = 0;
+		this.exp = 0;
+		this.expNextLevel = 100;
 		this.id = UUID.randomUUID();
 		stats.put("vida", 0);
 		stats.put("ataque", 0);
@@ -55,18 +62,55 @@ public abstract class BaseCharacter { // a esta clase la creas con una versión 
 		stats.put("critico_maxima", 0);
 		stats.put("critico_dano_maxima", 0);
 		statsModified.putAll(stats);
+		soulType = getRandomSoulType();
+	}
+
+	public void addExp(double exp) {
+		this.exp += exp;
+		if (this.exp >= this.expNextLevel) {
+			this.levelUp();
+		}
+	}
+
+	public void setRarity() {
+		this.rarity = Rarity.COMMON;
+	}
+
+	public void setSoulType() {
+		this.soulType = getRandomSoulType();
+	}
+
+	public SoulType getSoulType() {
+		return this.soulType;
+	}
+
+	public static SoulType getRandomSoulType() {
+		SoulType[] values = SoulType.values();
+		return values[new Random().nextInt(values.length)];
+	}
+
+	public void levelUp() {
+		this.level++;
+		this.exp = 0;
+		this.expNextLevel *= 1.1;
 	}
 
 	public void checkSkills() { // comprueba las skills y mira si son pasivas o no para alterar las stats. Esto
 								// se ejecuta cada vez que se ejecuta una acción
 		for (int i = 0; i < skillList.size(); i++) {
-			skillList.get(i).checkSkill(this);
+			skillList.get(i).checkCard(this);
 		}
 	}
 
-	public void useSkill(int slot) {
+	public void useCard(int slot) {
 		checkSkills();
-		skillList.get(slot).executeSkill(this);
+		skillList.get(slot).executeCard(this);
+	}
+
+	public void multiLevelUp(int times) {
+		for (int i = 0; i < times; i++) {
+			this.levelUp();
+		}
 	}
 
 	public String showStats() {
@@ -95,9 +139,36 @@ public abstract class BaseCharacter { // a esta clase la creas con una versión 
 		s.getVariantsStorage().remove(v);
 		appliedVersions.push(v);
 		v.setSlotInicio(this.level);
+		if (v.getSoulType() == this.soulType) {
+			switch (this.soulType) {
+				case ORO:
+					stats.put("vida", (int) (stats.get("vida") * 1.1));
+					stats.put("defensa", (int) (stats.get("defensa") * 1.1));
+					stats.put("precision", (int) (stats.get("precision") * 1.1));
+					stats.put("critico", (int) (stats.get("critico") * 1.1));
+					break;
+				case PLATA:
+					stats.put("velocidad", (int) (stats.get("velocidad") * 1.05));
+					stats.put("evasion", (int) (stats.get("evasion") * 1.05));
+					stats.put("critico_dano", (int) (stats.get("critico_dano") * 1.05));
+					break;
+				case BRONCE:
+					stats.put("velocidad", (int) (stats.get("velocidad") * 1.02));
+					stats.put("precision", (int) (stats.get("precision") * 1.02));
+					stats.put("evasion", (int) (stats.get("evasion") * 1.02));
+					break;
+				case HIERRO:
+					stats.put("vida", (int) (stats.get("vida") * 0.9));
+					stats.put("defensa", (int) (stats.get("defensa") * 0.9));
+					break;
+				case COBRE:
+					stats.put("ataque", (int) (stats.get("ataque") * 0.8));
+					break;
+			}
+		}
 	}
 
-	public void unlockSkill(Skill seleccionada) { // piden las opciones de este nivel accediendo a la variante
+	public void unlockSkill(Card seleccionada) { // piden las opciones de este nivel accediendo a la variante
 		int slotInicio = appliedVersions.size() - 1;
 		skillList.add(seleccionada);
 		appliedVersions.peek().unlockSkill(slotInicio);
@@ -159,10 +230,6 @@ public abstract class BaseCharacter { // a esta clase la creas con una versión 
 		return level;
 	}
 
-	public void levelUp() {
-		this.level++;
-	}
-
 	public void setLevel(int level) {
 		this.level = level;
 	}
@@ -197,6 +264,22 @@ public abstract class BaseCharacter { // a esta clase la creas con una versión 
 		int result = 1;
 		result = prime * result + ((id == null) ? 0 : id.hashCode());
 		return result;
+	}
+
+	public void setExp(double exp) {
+		this.exp = exp;
+	}
+
+	public void setExpNextLevel(double expNextLevel) {
+		this.expNextLevel = expNextLevel;
+	}
+
+	public double getExp() {
+		return exp;
+	}
+
+	public double getExpNextLevel() {
+		return expNextLevel;
 	}
 
 }
